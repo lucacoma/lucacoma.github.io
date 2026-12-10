@@ -1,0 +1,173 @@
+/* ---------- Palette e font (modifica qui) ---------- */
+:root {
+  --bg: #f4f3ef;
+  --fg: #151513;
+  --muted: #8a8982;
+  --line: #d9d8d2;
+
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-body: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --sidebar: 220px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111110;
+    --fg: #e8e7e1;
+    --muted: #77766f;
+    --line: #2a2a27;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--muted);
+}
+a:hover { text-decoration-color: var(--fg); }
+
+::selection { background: var(--fg); color: var(--bg); }
+
+/* ---------- Colonna sinistra fissa ---------- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--sidebar);
+  padding: 2.25rem 0 2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  text-decoration: none;
+  margin-bottom: 2.5rem;
+}
+
+.sidebar nav { display: flex; flex-direction: column; }
+.sidebar nav a {
+  text-decoration: none;
+  color: var(--muted);
+  width: fit-content;
+}
+.sidebar nav a:hover,
+.sidebar nav a[aria-current="page"] { color: var(--fg); }
+.sidebar nav a[aria-current="page"]::before { content: "— "; }
+
+.copy { margin-top: auto; color: var(--muted); font-size: 11px; }
+
+/* ---------- Contenuto ---------- */
+main {
+  margin-left: var(--sidebar);
+  max-width: 720px;
+  padding: 2.25rem 2.25rem 8rem;
+}
+
+section { padding-bottom: 6rem; }
+
+h2 {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+
+#about p { max-width: 34rem; margin-top: 0; }
+
+figure { margin: 3.5rem 0 0; max-width: 340px; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ---------- Liste ---------- */
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+}
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.list .year, .list .note { color: var(--muted); }
+
+/* News: data | testo */
+.list.news li { grid-template-columns: 6rem 1fr; }
+.list.news em { font-style: normal; font-family: var(--font-display); font-size: 1.08em; }
+
+/* Publications: anno | titolo, autori, sede */
+.list.pubs li { grid-template-columns: 3.5rem 1fr; }
+.list.pubs li:has(.year:empty) { border-top-color: transparent; }
+.list.pubs .t { font-family: var(--font-display); font-size: 1.12em; line-height: 1.35; }
+.list.pubs small { display: block; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.list.pubs small:first-of-type { margin-top: 0.15rem; }
+.list.pubs small strong { color: var(--fg); font-weight: 400; }
+
+/* Teaching: codice corso | titolo | periodo */
+.list.teach li { grid-template-columns: 4.5rem 1fr auto; }
+
+/* Supervision: nome | titolo della tesi + relatori */
+.list.people li { grid-template-columns: 11rem 1fr; }
+.list.people small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 2.5rem 0 0.8rem;
+}
+h3::before { content: "— "; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .sidebar {
+    position: static;
+    width: auto;
+    padding: 1.5rem 1.5rem 0;
+  }
+  .name { margin-bottom: 1rem; }
+  .sidebar nav { flex-direction: row; gap: 1.2rem; flex-wrap: wrap; }
+  .copy { display: none; }
+  main { margin-left: 0; padding: 1rem 1.5rem 5rem; }
+  .list li { grid-template-columns: 3rem 1fr; }
+  .list .note { grid-column: 2; margin-top: -0.4rem; }
+  .list.teach li { grid-template-columns: 4rem 1fr; }
+  .list.news li { grid-template-columns: 1fr; gap: 0; }
+  .list.people li { grid-template-columns: 1fr; gap: 0; }
+  .list.people .who { color: var(--muted); }
+}
