@@ -108,6 +108,23 @@ figcaption {
   text-align: center;
 }
 
+/* Pagina about: testo a sinistra, foto a destra */
+main.wide { max-width: 980px; }
+
+#about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  column-gap: 3rem;
+  align-items: start;
+}
+#about p { grid-column: 1; max-width: 36rem; }
+#about figure { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; max-width: none; }
+
+@media (max-width: 900px) {
+  #about { display: block; }
+  #about figure { margin-top: 3rem; max-width: 340px; }
+}
+
 /* ---------- Liste ---------- */
 .list { list-style: none; margin: 0; padding: 0; }
 .list li {
